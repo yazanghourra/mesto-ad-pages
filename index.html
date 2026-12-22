@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesto</title>
+  <script type="module" crossorigin src="./assets/index-Ds_bL5cb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DS1UqVDT.css">
+</head>
+<body class="page">
+  <div class="page__content">
+    <header class="header page__section">
+      <img src="./assets/logo-C_QQpFK1.svg" alt="Логотип проекта Место" class="logo header__logo">
+      <a class="header__telegram" target="_blank" rel="noopener noreferrer" hidden></a>
+      <button class="header__connect" type="button">Подключить API</button>
+    </header>
+    <main class="content">
+      <section class="profile page__section">
+        <button class="profile__image" type="button" aria-label="Обновить аватар"></button>
+        <div class="profile__info">
+          <h1 class="profile__title"></h1>
+          <button class="profile__edit-button" type="button" aria-label="Редактировать профиль"></button>
+          <p class="profile__description"></p>
+        </div>
+        <button class="profile__add-button" type="button" aria-label="Добавить место"></button>
+      </section>
+      <p class="page__status page__section" role="status" aria-live="polite"></p>
+      <section class="places page__section"><ul class="places__list"></ul></section>
+    </main>
+    <footer class="footer page__section"><p class="footer__copyright">© 2026 Mesto Russia</p></footer>
+    <div class="popup popup_type_edit">
+      <div class="popup__content">
+        <button type="button" class="popup__close" aria-label="Закрыть"></button>
+        <h3 class="popup__title">Редактировать профиль</h3>
+        <form class="popup__form" name="edit-profile" novalidate>
+          <label class="popup__label">
+            <input type="text" name="user-name" id="user-name" class="popup__input popup__input_type_name" placeholder="Имя" aria-label="Имя" required minlength="2" maxlength="40" pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$" data-error-message="Разрешены только буквы, пробелы и дефисы." aria-describedby="user-name-error">
+            <span class="popup__error" id="user-name-error"></span>
+          </label>
+          <label class="popup__label">
+            <input type="text" name="user-description" id="user-description" class="popup__input popup__input_type_description" placeholder="Занятие" aria-label="Занятие" required minlength="2" maxlength="200" aria-describedby="user-description-error">
+            <span class="popup__error" id="user-description-error"></span>
+          </label>
+          <label class="popup__label">
+            <input type="text" name="user-telegram" id="user-telegram" class="popup__input popup__input_type_telegram" placeholder="@telegram" aria-label="Telegram автора" required pattern="^@[a-zA-Z0-9_]{5,32}$" maxlength="33" data-error-message="Начинается с @, от 5 до 32 символов" aria-describedby="user-telegram-error">
+            <span class="popup__error" id="user-telegram-error"></span>
+          </label>
+          <button type="submit" class="button popup__button popup__button_disabled" disabled>Сохранить</button>
+        </form>
+      </div>
+    </div>
+    <div class="popup popup_type_new-card">
+      <div class="popup__content">
+        <button type="button" class="popup__close" aria-label="Закрыть"></button>
+        <h3 class="popup__title">Новое место</h3>
+        <form class="popup__form" name="new-place" novalidate>
+          <label class="popup__label">
+            <input type="text" name="place-name" id="place-name" class="popup__input popup__input_type_card-name" placeholder="Название" aria-label="Название" required minlength="2" maxlength="30" pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$" data-error-message="Разрешены только буквы, пробелы и дефисы." aria-describedby="place-name-error">
+            <span class="popup__error" id="place-name-error"></span>
+          </label>
+          <label class="popup__label">
+            <input type="url" name="place-link" id="place-link" class="popup__input popup__input_type_url" placeholder="Ссылка на картинку" aria-label="Ссылка на картинку" required aria-describedby="place-link-error">
+            <span class="popup__error" id="place-link-error"></span>
+          </label>
+          <button type="submit" class="button popup__button popup__button_disabled" disabled>Создать</button>
+        </form>
+      </div>
+    </div>
+    <div class="popup popup_type_edit-avatar">
+      <div class="popup__content">
+        <button type="button" class="popup__close" aria-label="Закрыть"></button>
+        <h3 class="popup__title">Обновить аватар</h3>
+        <form class="popup__form" name="edit-avatar" novalidate>
+          <label class="popup__label">
+            <input type="url" name="user-avatar" id="user-avatar" class="popup__input popup__input_type_avatar popup__input_type_url" placeholder="Ссылка на изображение" aria-label="Ссылка на изображение" required aria-describedby="user-avatar-error">
+            <span class="popup__error" id="user-avatar-error"></span>
+          </label>
+          <button type="submit" class="button popup__button popup__button_disabled" disabled>Сохранить</button>
+        </form>
+      </div>
+    </div>
+    <div class="popup popup_type_image">
+      <div class="popup__content popup__content_content_image">
+        <button type="button" class="popup__close" aria-label="Закрыть"></button>
+        <img alt="" class="popup__image">
+        <p class="popup__caption"></p>
+      </div>
+    </div>
+    <dialog class="api-dialog">
+      <form class="api-form">
+        <h2>Подключение к Mesto</h2>
+        <label>Токен Практикума<input type="password" name="token" autocomplete="off" required></label>
+        <p>Токен хранится только в текущей вкладке.</p>
+        <p class="api-error" role="alert"></p>
+        <button type="submit">Подключить</button>
+        <button type="button" class="api-close">Закрыть</button>
+      </form>
+    </dialog>
+  </div>
+  <template id="card-template">
+    <li class="places__item card">
+      <img class="card__image" alt="">
+      <div class="card__control">
+        <button type="button" class="card__control-button card__control-button_type_delete" aria-label="Удалить карточку"></button>
+      </div>
+      <div class="card__description">
+        <h2 class="card__title"></h2>
+        <div class="card__likes">
+          <button type="button" class="card__like-button" aria-label="Поставить лайк" aria-pressed="false"></button>
+          <p class="card__like-count"></p>
+        </div>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
